@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
+    <title>PetFinder | Encuentra a tu mascota</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f5f8fc;
+            font-family: Arial, sans-serif;
+        }
+
+        section {
+            scroll-margin-top: 85px;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #087f8c, #20a39e);
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: white !important;
+            letter-spacing: -1px;
+        }
+
+        .navbar-brand span {
+            color: #a5f3e5;
+        }
+
+        .navbar .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+
+        .navbar .nav-link:hover {
+            color: #d6fff6 !important;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #087f8c, #20a39e);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 700px;
+            margin: 20px auto;
+        }
+
+        .btn-petfinder {
+            background-color: #ffbf69;
+            color: #263238;
+            font-weight: bold;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+        }
+
+        .btn-petfinder:hover {
+            background-color: #ff9f1c;
+        }
+
+        .seccion-titulo {
+            color: #087f8c;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .estadistica-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+
+        .estadistica-card i {
+            font-size: 35px;
+            color: #20a39e;
+        }
+
+        .estadistica-card h3 {
+            font-size: 35px;
+            font-weight: bold;
+            color: #087f8c;
+        }
+
+        .mascota-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .mascota-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .imagen-mascota {
+            background: #e1f5f2;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 65px;
+            color: #087f8c;
+        }
+
+        .formulario-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .usuario-menu {
+            color: white;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #075b64;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 65px 15px;
+            }
+
+            .formulario-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- MENU DE NAVEGACION -->
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="#inicio">
+            Pet<span>Finder</span>
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#inicio">
+                        Inicio
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#mascotas">
+                        Buscar mascotas
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#perdidas">
+                        Perdidas
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#encontradas">
+                        Encontradas
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#reportar">
+                        Reportar
+                    </a>
+                </li>
+
+                <!-- SOLO ADMINISTRADOR -->
+
+                <li class="nav-item" th:if="${esAdmin}">
+                    <a class="nav-link" th:href="@{/CRUD.html}">
+                        <i class="bi bi-gear"></i>
+                        Administrar
+                    </a>
+                </li>
+
+                <!-- USUARIO AUTENTICADO -->
+
+                <li class="nav-item dropdown ms-lg-3">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+
+                        <i class="bi bi-person-circle"></i>
+
+                        <span th:text="${username}">
+                            Usuario
+                        </span>
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <span class="dropdown-item-text">
+
+                                Rol:
+                                <strong th:text="${rol}">
+                                    USER
+                                </strong>
+
+                            </span>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <form th:action="@{/logout}" method="post">
+
+                                <button type="submit"
+                                        class="dropdown-item text-danger">
+
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    Cerrar sesión
+
+                                </button>
+
+                            </form>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- PORTADA PRINCIPAL -->
+
+<section id="inicio" class="hero">
+
+    <div class="container">
+
+        <h1>
+            ¡Ayudemos a las mascotas a volver a casa!
+        </h1>
+
+        <p>
+            PetFinder es una plataforma que conecta
+            a personas que han perdido o encontrado
+            una mascota.
+
+            Juntos podemos ayudar a reunir
+            a las familias con sus mejores amigos.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+
+            <a href="#mascotas" class="btn btn-light btn-lg">
+
+                <i class="bi bi-search"></i>
+                Buscar mascota
+
+            </a>
+
+            <a href="#reportar" class="btn btn-petfinder btn-lg">
+
+                <i class="bi bi-plus-circle"></i>
+                Reportar mascota
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ESTADISTICAS -->
+
+<section id="estadisticas" class="py-5">
+
+    <div class="container">
+
+        <h2 class="seccion-titulo">
+            Nuestra comunidad PetFinder
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="estadistica-card">
+
+                    <i class="bi bi-clipboard-data"></i>
+
+                    <h3 id="totalReportes">0</h3>
+
+                    <p class="mb-0">
+                        Mascotas registradas
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="estadistica-card">
+
+                    <i class="bi bi-exclamation-circle"></i>
+
+                    <h3 id="totalPerdidas">0</h3>
+
+                    <p class="mb-0">
+                        Mascotas perdidas
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="estadistica-card">
+
+                    <i class="bi bi-check-circle"></i>
+
+                    <h3 id="totalEncontradas">0</h3>
+
+                    <p class="mb-0">
+                        Mascotas encontradas
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BUSCADOR DE MASCOTAS -->
+
+<section id="mascotas" class="py-5 bg-white">
+
+    <div class="container">
+
+        <h2 class="seccion-titulo">
+
+            <i class="bi bi-search"></i>
+            Encuentra a tu mascota
+
+        </h2>
+
+        <p class="text-center text-muted mb-4">
+
+            Explora los reportes de mascotas perdidas
+            y encontradas en nuestra comunidad.
+
+        </p>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body p-4">
+
+                <h5 class="fw-bold mb-3">
+
+                    <i class="bi bi-funnel"></i>
+                    Filtrar mascotas
+
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label for="buscadorMascotas"
+                               class="form-label">
+
+                            Buscar mascota
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscadorMascotas"
+                                   placeholder="Nombre, raza, color o lugar">
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label for="filtroEspecie"
+                               class="form-label">
+
+                            Especie
+
+                        </label>
+
+                        <select id="filtroEspecie" class="form-select">
+
+                            <option value="">Todas las especies</option>
+                            <option value="Perro">Perros</option>
+                            <option value="Gato">Gatos</option>
+                            <option value="Ave">Aves</option>
+                            <option value="Conejo">Conejos</option>
+                            <option value="Otro">Otros</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label for="filtroLugar"
+                               class="form-label">
+
+                            Ubicación
+
+                        </label>
+
+                        <input type="text"
+                               id="filtroLugar"
+                               class="form-control"
+                               placeholder="Ej.: Chimbote">
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <div class="d-flex gap-2 flex-wrap">
+
+                            <button type="button"
+                                    class="btn btn-primary"
+                                    id="btnBuscarMascotas">
+
+                                <i class="bi bi-search"></i>
+                                Buscar
+
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    id="btnLimpiarFiltros">
+
+                                <i class="bi bi-arrow-clockwise"></i>
+                                Limpiar filtros
+
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-outline-success"
+                                    id="btnRecargar">
+
+                                <i class="bi bi-arrow-repeat"></i>
+                                Actualizar registros
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mb-3">
+
+            <span class="badge bg-info text-dark fs-6 p-2">
+
+                <i class="bi bi-list-ul"></i>
+
+                Resultados encontrados:
+
+                <span id="contadorResultados">0</span>
+
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MASCOTAS PERDIDAS -->
+
+<section id="perdidas" class="py-5">
+
+    <div class="container">
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h2 class="fw-bold text-danger mb-2">
+
+                    <i class="bi bi-exclamation-triangle"></i>
+                    Mascotas perdidas
+
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    Ayúdanos a encontrar a estas mascotas
+                    y reunirlas con sus familias.
+
+                </p>
+
+            </div>
+
+            <span class="badge bg-danger fs-6 p-3">
+
+                <i class="bi bi-clipboard"></i>
+
+                Reportes:
+
+                <span id="contadorPerdidas">0</span>
+
+            </span>
+
+        </div>
+
+        <div id="listaPerdidas" class="row g-4">
+
+            <!-- Mascotas generadas por app.js -->
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <a href="#reportar"
+               class="btn btn-outline-danger btn-lg">
+
+                <i class="bi bi-plus-circle"></i>
+                Reportar mascota perdida
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MASCOTAS ENCONTRADAS -->
+
+<section id="encontradas" class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h2 class="fw-bold text-success mb-2">
+
+                    <i class="bi bi-check-circle"></i>
+                    Mascotas encontradas
+
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    Estas mascotas fueron encontradas
+                    y están esperando regresar a casa.
+
+                </p>
+
+            </div>
+
+            <span class="badge bg-success fs-6 p-3">
+
+                <i class="bi bi-clipboard-check"></i>
+
+                Reportes:
+
+                <span id="contadorEncontradas">0</span>
+
+            </span>
+
+        </div>
+
+        <div id="listaEncontradas" class="row g-4">
+
+            <!-- Mascotas generadas por app.js -->
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <a href="#reportar"
+               class="btn btn-outline-success btn-lg">
+
+                <i class="bi bi-plus-circle"></i>
+                Reportar mascota encontrada
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REGISTRO DE MASCOTAS -->
+
+<section id="reportar" class="py-5">
+
+    <div class="container">
+
+        <h2 class="seccion-titulo">
+
+            <i class="bi bi-clipboard-plus"></i>
+            Reportar una mascota
+
+        </h2>
+
+        <p class="text-center text-muted mb-5">
+
+            Completa el formulario para ayudar
+            a una mascota a regresar con su familia.
+
+        </p>
+
+        <ul class="nav nav-pills justify-content-center gap-3 mb-4"
+            id="pestanasRegistro"
+            role="tablist">
+
+            <li class="nav-item" role="presentation">
+
+                <button class="nav-link active"
+                        id="pestanaPerdida"
+                        data-bs-toggle="pill"
+                        data-bs-target="#panelPerdida"
+                        type="button"
+                        role="tab"
+                        aria-controls="panelPerdida"
+                        aria-selected="true">
+
+                    <i class="bi bi-exclamation-triangle"></i>
+                    Mascota perdida
+
+                </button>
+
+            </li>
+
+            <li class="nav-item" role="presentation">
+
+                <button class="nav-link"
+                        id="pestanaEncontrada"
+                        data-bs-toggle="pill"
+                        data-bs-target="#panelEncontrada"
+                        type="button"
+                        role="tab"
+                        aria-controls="panelEncontrada"
+                        aria-selected="false">
+
+                    <i class="bi bi-check-circle"></i>
+                    Mascota encontrada
+
+                </button>
+
+            </li>
+
+        </ul>
+
+        <div class="tab-content" id="contenidoRegistro">
+
+
+            <!-- FORMULARIO MASCOTA PERDIDA -->
+
+            <div class="tab-pane fade show active"
+                 id="panelPerdida"
+                 role="tabpanel"
+                 aria-labelledby="pestanaPerdida">
+
+                <div class="row justify-content-center">
+
+                    <div class="col-lg-9">
+
+                        <div class="formulario-card">
+
+                            <h3 class="text-danger mb-3">
+
+                                <i class="bi bi-exclamation-circle"></i>
+                                Registrar mascota perdida
+
+                            </h3>
+
+                            <p class="text-muted">
+
+                                Ingresa los datos de la mascota
+                                que estás buscando.
+
+                            </p>
+
+                            <form id="formMascotaPerdida">
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+
+                                        <label for="nombrePerdida"
+                                               class="form-label">
+
+                                            Nombre de la mascota *
+
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="nombrePerdida"
+                                               placeholder="Ej.: Max"
+                                               maxlength="100"
+                                               required>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="especiePerdida"
+                                               class="form-label">
+
+                                            Especie *
+
+                                        </label>
+
+                                        <select class="form-select"
+                                                id="especiePerdida"
+                                                required>
+
+                                            <option value="">
+                                                Selecciona una especie
+                                            </option>
+
+                                            <option value="Perro">Perro</option>
+                                            <option value="Gato">Gato</option>
+                                            <option value="Ave">Ave</option>
+                                            <option value="Conejo">Conejo</option>
+                                            <option value="Otro">Otro</option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="razaPerdida"
+                                               class="form-label">
+
+                                            Raza
+
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="razaPerdida"
+                                               placeholder="Ej.: Labrador"
+                                               maxlength="100">
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="colorPerdida"
+                                               class="form-label">
+
+                                            Color
+
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="colorPerdida"
+                                               placeholder="Ej.: Negro"
+                                               maxlength="50">
+
+                                    </div>
+
+                                    <div class="col-12">
+
+                                        <label for="lugarPerdida"
+                                               class="form-label">
+
+                                            Último lugar donde fue vista *
+
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="lugarPerdida"
+                                               placeholder="Ej.: Plaza de Armas de Chimbote"
+                                               maxlength="150"
+                                               required>
+
+                                    </div>
+
+                                    <div class="col-12">
+
+                                        <label for="descripcionPerdida"
+                                               class="form-label">
+
+                                            Descripción
+
+                                        </label>
+
+                                        <textarea class="form-control"
+                                                  id="descripcionPerdida"
+                                                  rows="4"
+                                                  maxlength="500"
+                                                  placeholder="Describe las características de tu mascota"></textarea>
+
+                                    </div>
+
+                                    <div class="col-12">
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-lg w-100">
+
+                                            <i class="bi bi-save"></i>
+                                            Registrar mascota perdida
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORMULARIO MASCOTA ENCONTRADA -->
+
+            <div class="tab-pane fade"
+                 id="panelEncontrada"
+                 role="tabpanel"
+                 aria-labelledby="pestanaEncontrada">
+
+                <div class="row justify-content-center">
+
+                    <div class="col-lg-9">
+
+                        <div class="formulario-card">
+
+                            <h3 class="text-success mb-3">
+
+                                <i class="bi bi-check-circle"></i>
+                                Registrar mascota encontrada
+
+                            </h3>
+
+                            <p class="text-muted">
+
+                                Ingresa los datos de la mascota
+                                que encontraste para ayudar
+                                a localizar a su familia.
+
+                            </p>
+
+                            <form id="formMascotaEncontrada">
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+
+                                        <label for="nombreEncontrada"
+                                               class="form-label">
+
+                                            Nombre de la mascota *
+
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="nombreEncontrada"
+                                               placeholder="Ej.: Sin nombre"
+                                               maxlength="100"
+                                               required>
+
+                                        <small class="text-muted">
+
+                                            Si no conoces su nombre,
+                                            escribe "Sin nombre".
+
+                                        </small>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="especieEncontrada"
+                                               class="form-label">
+
+                                            Especie *
+
+                                        </label>
+
+                                        <select class="form-select"
+                                                id="especieEncontrada"
+                                                required>
+
+                                            <option value="">
+                                                Selecciona una especie
+                                            </option>
+
+                                            <option value="Perro">Perro</option>
+                                            <option value="Gato">Gato</option>
+                                            <option value="Ave">Ave</option>
+                                            <option value="Conejo">Conejo</option>
+                                            <option value="Otro">Otro</option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="razaEncontrada"
+                                               class="form-label">
+
+                                            Raza
+
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="razaEncontrada"
+                                               placeholder="Ej.: Mestizo"
+                                               maxlength="100">
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="colorEncontrada"
+                                               class="form-label">
+
+                                            Color
+
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="colorEncontrada"
+                                               placeholder="Ej.: Blanco con marrón"
+                                               maxlength="50">
+
+                                    </div>
+
+                                    <div class="col-12">
+
+                                        <label for="lugarEncontrada"
+                                               class="form-label">
+
+                                            Lugar donde fue encontrada *
+
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="lugarEncontrada"
+                                               placeholder="Ej.: Nuevo Chimbote"
+                                               maxlength="150"
+                                               required>
+
+                                    </div>
+
+                                    <div class="col-12">
+
+                                        <label for="descripcionEncontrada"
+                                               class="form-label">
+
+                                            Descripción
+
+                                        </label>
+
+                                        <textarea class="form-control"
+                                                  id="descripcionEncontrada"
+                                                  rows="4"
+                                                  maxlength="500"
+                                                  placeholder="Describe dónde y cómo encontraste a la mascota"></textarea>
+
+                                    </div>
+
+                                    <div class="col-12">
+
+                                        <button type="submit"
+                                                class="btn btn-success btn-lg w-100">
+
+                                            <i class="bi bi-save"></i>
+                                            Registrar mascota encontrada
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENSAJES DE REGISTRO -->
+
+        <div class="row justify-content-center mt-3">
+
+            <div class="col-lg-9">
+
+                <div id="mensajeRegistro"
+                     class="alert"
+                     role="alert"
+                     aria-live="polite"
+                     style="display: none;">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MODAL DE INFORMACION -->
+
+<div class="modal fade"
+     id="modalInformacionMascota"
+     tabindex="-1"
+     aria-labelledby="tituloModalMascota"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+        <div class="modal-content border-0 rounded-4 shadow">
+
+            <div class="modal-header"
+                 style="background-color: #087f8c; color: white;">
+
+                <h5 class="modal-title fw-bold"
+                    id="tituloModalMascota">
+
+                    <i class="bi bi-info-circle"></i>
+                    Información de la mascota
+
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body p-4">
+
+                <div id="contenidoModalMascota">
+
+                    <div class="text-center py-4">
+
+                        <div style="font-size: 45px; color: #087f8c;">
+
+                            <i class="bi bi-info-circle"></i>
+
+                        </div>
+
+                        <p class="text-muted mt-3">
+
+                            Selecciona una mascota
+                            para ver su información.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    <i class="bi bi-x-circle"></i>
+                    Cerrar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SECCION INFORMATIVA -->
+
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <h2 class="seccion-titulo">
+
+            ¿Cómo funciona PetFinder?
+
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="estadistica-card">
+
+                    <i class="bi bi-clipboard-plus"></i>
+
+                    <h4 class="mt-3 fw-bold">
+                        1. Registra
+                    </h4>
+
+                    <p class="text-muted">
+
+                        Publica los datos de una mascota
+                        perdida o encontrada.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="estadistica-card">
+
+                    <i class="bi bi-search"></i>
+
+                    <h4 class="mt-3 fw-bold">
+                        2. Busca
+                    </h4>
+
+                    <p class="text-muted">
+
+                        Explora los reportes y utiliza
+                        los filtros para encontrar mascotas.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="estadistica-card">
+
+                    <i class="bi bi-people"></i>
+
+                    <h4 class="mt-3 fw-bold">
+                        3. Ayuda
+                    </h4>
+
+                    <p class="text-muted">
+
+                        Comparte los reportes para
+                        ayudar a reunir a las mascotas
+                        con sus familias.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <h4 class="fw-bold">
+                    PetFinder
+                </h4>
+
+                <p>
+
+                    Ayudando a las mascotas
+                    a encontrar el camino a casa.
+
+                </p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h5 class="fw-bold">
+                    Enlaces rápidos
+                </h5>
+
+                <div class="d-flex flex-column gap-2">
+
+                    <a href="#inicio"
+                       class="text-white text-decoration-none">
+
+                        Inicio
+
+                    </a>
+
+                    <a href="#mascotas"
+                       class="text-white text-decoration-none">
+
+                        Buscar mascotas
+
+                    </a>
+
+                    <a href="#reportar"
+                       class="text-white text-decoration-none">
+
+                        Reportar mascota
+
+                    </a>
+
+                    <a th:if="${esAdmin}"
+                       th:href="@{/CRUD.html}"
+                       class="text-white text-decoration-none">
+
+                        Administrar mascotas
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h5 class="fw-bold">
+                    Nuestra misión
+                </h5>
+
+                <p>
+
+                    Crear una comunidad solidaria
+                    que ayude a encontrar mascotas
+                    perdidas y reunirlas con sus familias.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr class="border-light my-4">
+
+        <p class="mb-0">
+
+            &copy; 2026 PetFinder.
+            Proyecto académico de Ingeniería de Sistemas.
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- JAVASCRIPT DE PETFINDER -->
+
+<script th:src="@{/js/app.js}"></script>
+
+</body>
+
+</html>

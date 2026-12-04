@@ -1,0 +1,732 @@
+/* ==========================================
+   PETFINDER - ESTILOS PRINCIPALES
+   Diseño moderno, colorido y amigable
+========================================== */
+
+:root {
+    --azul: #2563eb;
+    --azul-oscuro: #1d4ed8;
+    --azul-claro: #eff6ff;
+
+    --verde: #16a34a;
+    --verde-claro: #f0fdf4;
+
+    --rojo: #ef4444;
+    --rojo-claro: #fef2f2;
+
+    --amarillo: #f59e0b;
+    --amarillo-claro: #fffbeb;
+
+    --celeste: #e0f2fe;
+
+    --oscuro: #172033;
+    --texto: #475569;
+    --gris: #64748b;
+    --borde: #e2e8f0;
+    --blanco: #ffffff;
+
+    --radio: 18px;
+}
+
+/* ==========================================
+   GENERAL
+========================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--oscuro);
+    background-color: var(--blanco);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Poppins', sans-serif;
+}
+
+p {
+    color: var(--texto);
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.navbar {
+    background-color: #ffffff;
+    padding: 16px 0;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.navbar-brand {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--azul) !important;
+}
+
+.navbar-brand i {
+    margin-right: 7px;
+    font-size: 1.4rem;
+}
+
+.nav-link {
+    color: var(--texto) !important;
+    font-weight: 600;
+    margin-left: 12px;
+    transition: 0.25s;
+}
+
+.nav-link:hover {
+    color: var(--azul) !important;
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    padding: 95px 0;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.25), transparent 25%),
+        linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #60a5fa 100%);
+}
+
+.hero-section h1 {
+    color: #ffffff;
+    line-height: 1.15;
+    font-size: 3.5rem;
+}
+
+.hero-section h1 .text-primary {
+    color: #fef08a !important;
+}
+
+.hero-section .lead {
+    color: rgba(255, 255, 255, 0.9) !important;
+    max-width: 650px;
+    font-size: 1.1rem;
+}
+
+.hero-badge {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.hero-badge i {
+    margin-right: 5px;
+}
+
+.hero-section .btn-danger {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+}
+
+.hero-section .btn-success {
+    background-color: var(--verde);
+    border-color: var(--verde);
+}
+
+.hero-section .btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Información debajo de botones */
+
+.hero-info {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.hero-info div {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.hero-info i {
+    color: #fef08a;
+    margin-right: 5px;
+}
+
+/* ==========================================
+   HERO VISUAL
+========================================== */
+
+.hero-visual {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-circle {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.15);
+}
+
+.hero-circle i {
+    font-size: 125px;
+    color: #ffffff;
+}
+
+.hero-card {
+    position: absolute;
+    background-color: #ffffff;
+    padding: 15px 18px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18);
+    min-width: 205px;
+}
+
+.hero-card i {
+    font-size: 1.5rem;
+}
+
+.hero-card strong {
+    display: block;
+    color: var(--oscuro);
+}
+
+.hero-card small {
+    color: var(--gris);
+}
+
+.hero-card-top {
+    top: 35px;
+    right: 0;
+}
+
+.hero-card-top i {
+    color: var(--azul);
+}
+
+.hero-card-bottom {
+    bottom: 35px;
+    left: 0;
+}
+
+.hero-card-bottom i {
+    color: var(--verde);
+}
+
+/* ==========================================
+   BOTONES
+========================================== */
+
+.btn {
+    border-radius: 11px;
+    padding: 11px 21px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: var(--azul);
+    border-color: var(--azul);
+}
+
+.btn-primary:hover {
+    background-color: var(--azul-oscuro);
+    border-color: var(--azul-oscuro);
+}
+
+.btn-danger {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+}
+
+.btn-success {
+    background-color: var(--verde);
+    border-color: var(--verde);
+}
+
+/* ==========================================
+   ESTADÍSTICAS
+========================================== */
+
+.stats-section {
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+    padding: 70px 0;
+}
+
+.stat-card {
+    position: relative;
+    background-color: #ffffff;
+    padding: 30px 20px;
+    border-radius: var(--radio);
+    border: 1px solid #dbeafe;
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.08);
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 5px;
+    background-color: var(--azul);
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.13);
+}
+
+.stat-card i {
+    font-size: 2rem;
+    color: var(--azul);
+}
+
+.stat-card h3 {
+    color: var(--azul);
+    font-size: 2.3rem;
+    margin: 8px 0 2px;
+}
+
+/* ==========================================
+   TÍTULOS
+========================================== */
+
+.titulo-seccion {
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: var(--oscuro);
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--azul);
+    background-color: var(--azul-claro);
+    padding: 6px 13px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   BUSCADOR
+========================================== */
+
+.buscador-section {
+    padding: 75px 0;
+    background-color: #ffffff;
+}
+
+.buscador-box {
+    position: relative;
+    background: linear-gradient(135deg, #eff6ff, #ffffff);
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.08);
+}
+
+.buscador-box h2 {
+    color: var(--azul);
+    font-size: 2rem;
+}
+
+.buscador-box .form-label {
+    color: var(--oscuro);
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid var(--borde);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.13);
+}
+
+#btnLimpiarFiltros {
+    font-weight: 600;
+}
+
+/* ==========================================
+   ¿CÓMO FUNCIONA?
+========================================== */
+
+.como-funciona-section {
+    padding: 80px 0;
+    background-color: #f0f9ff;
+}
+
+.como-funciona-descripcion {
+    max-width: 650px;
+}
+
+.paso-card {
+    position: relative;
+    height: 100%;
+    background-color: #ffffff;
+    padding: 35px 28px;
+    border-radius: 20px;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.paso-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(37, 99, 235, 0.12);
+}
+
+.paso-numero {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    color: #bfdbfe;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.paso-icono {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    background-color: var(--azul-claro);
+    color: var(--azul);
+    font-size: 1.8rem;
+    margin-bottom: 22px;
+}
+
+.paso-card:nth-child(2) .paso-icono {
+    background-color: var(--amarillo-claro);
+    color: var(--amarillo);
+}
+
+.paso-card:nth-child(3) .paso-icono {
+    background-color: var(--verde-claro);
+    color: var(--verde);
+}
+
+.paso-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.paso-card p {
+    margin-bottom: 0;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   SECCIONES DE MASCOTAS
+========================================== */
+
+#perdidas {
+    background-color: #ffffff;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+#encontradas {
+    background-color: #ffffff;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+/* ==========================================
+   TARJETAS DE MASCOTAS
+========================================== */
+
+.mascota-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+    transition: all 0.3s ease;
+}
+
+.mascota-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14) !important;
+}
+
+.imagen-mascota {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+    font-size: 90px;
+    color: var(--azul);
+}
+
+#listaPerdidas .imagen-mascota {
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+}
+
+#listaEncontradas .imagen-mascota {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+}
+
+.mascota-card .card-body {
+    padding: 23px;
+}
+
+.mascota-card .card-title {
+    font-weight: 700;
+    color: var(--oscuro);
+}
+
+.mascota-card .card-text {
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+.mascota-card .badge {
+    border-radius: 50px;
+    padding: 7px 11px;
+}
+
+/* ==========================================
+   BADGES
+========================================== */
+
+.badge.bg-danger {
+    background-color: var(--rojo) !important;
+}
+
+.badge.bg-success {
+    background-color: var(--verde) !important;
+}
+
+.badge.bg-primary {
+    background-color: var(--azul) !important;
+}
+
+/* ==========================================
+   NOSOTROS
+========================================== */
+
+#nosotros {
+    background: linear-gradient(135deg, #eff6ff, #f8fbff);
+    padding: 85px 0;
+    border-top: 1px solid #dbeafe;
+    border-bottom: 1px solid #dbeafe;
+}
+
+#nosotros .titulo-seccion,
+#nosotros h2,
+#nosotros h3 {
+    color: var(--azul-oscuro);
+}
+
+#nosotros p {
+    color: var(--texto);
+}
+
+.about-icon {
+    font-size: 100px;
+    color: var(--azul);
+}
+
+/* ==========================================
+   CTA
+========================================== */
+
+.cta-box {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 30px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #fef3c7, #fef9c3);
+    border: 1px solid #fde68a;
+}
+
+.cta-box h2 {
+    color: #92400e;
+}
+
+.cta-box p {
+    color: #78350f;
+}
+
+/* ==========================================
+   MODALES
+========================================== */
+
+.modal-content {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+.modal-header {
+    background-color: var(--azul-claro);
+    border-bottom: 1px solid #dbeafe;
+}
+
+.modal-header .modal-title {
+    color: var(--azul-oscuro);
+    font-weight: 700;
+}
+
+.modal-footer {
+    border-top: 1px solid #eeeeee;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    margin-top: 0;
+    background-color: #172033 !important;
+}
+
+footer p {
+    color: #cbd5e1;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 991px) {
+
+    .hero-section {
+        padding: 75px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero-visual {
+        min-height: 330px;
+    }
+
+    .hero-card-top {
+        right: 5%;
+    }
+
+    .hero-card-bottom {
+        left: 5%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        padding: 60px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2.3rem;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+    }
+
+    .hero-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .hero-circle i {
+        font-size: 90px;
+    }
+
+    .hero-card {
+        min-width: 175px;
+        padding: 12px;
+    }
+
+    .hero-card-top {
+        top: 20px;
+        right: 0;
+    }
+
+    .hero-card-bottom {
+        bottom: 20px;
+        left: 0;
+    }
+
+    .titulo-seccion {
+        font-size: 1.8rem;
+    }
+
+    .buscador-box {
+        padding: 28px 20px;
+    }
+
+    .hero-info {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .hero-card {
+        min-width: 155px;
+        font-size: 0.85rem;
+    }
+
+    .hero-card small {
+        font-size: 0.7rem;
+    }
+
+    .hero-circle {
+        width: 190px;
+        height: 190px;
+    }
+
+    .hero-circle i {
+        font-size: 75px;
+    }
+}
